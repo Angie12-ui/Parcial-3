@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caliventas | Gestión de ventas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <span class="marca">🎵 Caliventas</span>
+    <nav class="pestanas" role="tablist">
+      <button class="pestana activa" data-panel="panelEventos" role="tab" id="tabEventos">Eventos</button>
+      <button class="pestana" data-panel="panelCompra" role="tab" id="tabCompra">Compra de boletas</button>
+      <button class="pestana pestana-salir" role="tab" id="tabCerrar">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <!-- PESTAÑA 1: EVENTOS (carrusel) -->
+    <section id="panelEventos" class="panel activo" role="tabpanel">
+      <h2>Próximos conciertos</h2>
+      <div class="carrusel" id="carrusel">
+        <div class="carrusel-pista" id="carruselPista"><!-- se llena desde app.js --></div>
+        <button class="carrusel-btn anterior" id="btnAnterior" aria-label="Anterior">&#10094;</button>
+        <button class="carrusel-btn siguiente" id="btnSiguiente" aria-label="Siguiente">&#10095;</button>
+        <div class="carrusel-puntos" id="carruselPuntos"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: FORMULARIO DE COMPRA -->
+    <section id="panelCompra" class="panel" role="tabpanel">
+      <h2>Registro de compra</h2>
+      <div class="rejilla">
+        <form id="formCompra" class="tarjeta" novalidate>
+          <fieldset id="datosCliente">
+            <legend>1. Datos del cliente</legend>
+            <label for="nombre">Primer nombre</label>
+            <input type="text" id="nombre" placeholder="Ej: Juan" />
+
+            <label for="apellido">Primer apellido</label>
+            <input type="text" id="apellido" placeholder="Ej: Pérez" />
+
+            <label for="cedula">Cédula</label>
+            <input type="text" id="cedula" inputmode="numeric" placeholder="Solo números" />
+
+            <label for="evento">Evento</label>
+            <select id="evento"><option value="">-- Seleccione un evento --</option></select>
+
+            <label for="cantidad">Cantidad de boletas (máx. 3 por cédula)</label>
+            <input type="number" id="cantidad" min="1" max="3" value="1" />
+
+            <button type="button" id="btnRegistrar" class="btn btn-primario">Registrar</button>
+          </fieldset>
+
+          <fieldset id="datosPago" disabled>
+            <legend>2. Método de pago</legend>
+            <label for="metodoPago">¿Cómo se cancelarán las boletas?</label>
+            <select id="metodoPago">
+              <option value="">-- Seleccione --</option>
+              <option value="Tarjeta débito">Tarjeta débito</option>
+              <option value="Tarjeta de crédito">Tarjeta de crédito</option>
+              <option value="Punto de venta físico">Punto de venta físico</option>
+            </select>
+            <div class="acciones">
+              <button type="button" id="btnConfirmar" class="btn btn-primario">Confirmar compra</button>
+              <button type="button" id="btnEditar" class="btn btn-secundario">Editar datos</button>
+            </div>
+          </fieldset>
+          <p id="mensajeCompra" class="mensaje" role="alert"></p>
+        </form>
+
+        <div class="tarjeta">
+          <h3>Área de información de la compra</h3>
+          <textarea id="areaCompra" rows="12" readonly placeholder="Aquí aparecerá el resumen de la compra..."></textarea>
+          <h3>Historial de ventas</h3>
+          <table class="tabla">
+            <thead><tr><th>#</th><th>Cliente</th><th>Cédula</th><th>Evento</th><th>Cant.</th><th>Pago</th></tr></thead>
+            <tbody id="tablaCompras"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

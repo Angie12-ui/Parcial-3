@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caliventas | Iniciar sesión</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="pagina-login">
+  <main class="tarjeta-login">
+    <h1 class="marca">🎵 Caliventas</h1>
+    <p class="subtitulo">Venta de boletas para conciertos</p>
+
+    <form id="formLogin" novalidate>
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" name="usuario" autocomplete="username" placeholder="Ingrese su usuario" />
+
+      <label for="contrasena">Contraseña</label>
+      <input type="password" id="contrasena" name="contrasena" autocomplete="current-password" placeholder="Ingrese su contraseña" />
+
+      <button type="submit" id="btnIngresar" class="btn btn-primario">Ingresar</button>
+      <p id="mensajeLogin" class="mensaje" role="alert"></p>
+    </form>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

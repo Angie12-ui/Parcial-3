@@ -1,0 +1,24 @@
+{
+  "name": "caliventas-boletas",
+  "version": "1.0.0",
+  "description": "Sistema web para la venta de boletas de conciertos - Caso de estudio B",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "jest --verbose"
+  },
+  "keywords": ["boletas", "conciertos", "node", "express", "jest"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
